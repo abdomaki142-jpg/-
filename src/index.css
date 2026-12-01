@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@300;400;600;700;900&family=Reem+Kufi:wght@400;500;600;700&family=Almarai:wght@300;400;700;800&family=Noto+Kufi+Arabic:wght@300;400;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 251 247 238;
+  --color-primary: 15 92 70;
+  --color-secondary: 176 138 46;
+
+  --font-body: 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-display: 'Amiri', 'Tajawal', serif;
+
+  --ink: #0e3b2e;
+  --ink-soft: #5b7a6c;
+  --gold: #b9912c;
+  --gold-deep: #8a6a14;
+  --cream: #fdfaf2;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: rgb(var(--color-bg));
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* صفحة بلون ورق كريمي مع تدرّج دافئ */
+.paper-bg {
+  background-color: #fbf7ee;
+  background-image:
+    radial-gradient(120% 80% at 100% 0%, #fffdf7 0%, rgba(255, 253, 247, 0) 60%),
+    radial-gradient(100% 70% at 0% 100%, #f6efdd 0%, rgba(246, 239, 221, 0) 65%);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* عنوان البطل بخط رقعة فاخر */
+.hero-title {
+  font-family: 'Aref Ruqaa', var(--font-display), serif;
+  line-height: 1.45;
+}
+
+.ayah-text {
+  font-family: var(--font-display);
+  line-height: 2.1;
+}
+
+.ink {
+  color: var(--ink);
+}
+.ink-soft {
+  color: var(--ink-soft);
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #8a6a14 0%, #c9a227 42%, #7a5c0f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-line {
+  background: linear-gradient(90deg, transparent, rgba(185, 145, 44, 0.55), transparent);
+}
+
+/* بطاقة بيضاء أنيقة */
+.card-surface {
+  background: linear-gradient(168deg, #ffffff 0%, #fdfaf2 100%);
+  border: 1px solid rgba(14, 59, 46, 0.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 26px 55px -34px rgba(14, 59, 46, 0.42);
+}
+
+.card-soft {
+  background: #ffffff;
+  border: 1px solid rgba(14, 59, 46, 0.08);
+  box-shadow: 0 16px 40px -30px rgba(14, 59, 46, 0.4);
+}
+
+.arabesque {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(185, 145, 44, 0.16) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 0 0, rgba(14, 59, 46, 0.08) 0 1px, transparent 1.6px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* نقش هندسي إسلامي دقيق كخلفية للبطل */
+.ornament-field {
+  background-image: url('https://api.whacka.app/storage/v1/object/public/app-images/projects/fe84a4a5-22c7-4f8a-aa49-bacc20d4e053/gen-cee60d22-1795777478466.webp');
+  background-size: 420px 420px;
+  background-position: center;
+  background-repeat: repeat;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(185, 145, 44, 0.22),
+    0 34px 70px -40px rgba(185, 145, 44, 0.5);
+}
+
+.portrait-stage {
+  background:
+    radial-gradient(circle at 50% 10%, #fffdf6 0%, #f7efdc 58%, #ecdfc2 100%);
+}
+
+/* إطار ذهبي مزدوج */
+.ornate-frame {
+  position: relative;
+  border: 1px solid rgba(185, 145, 44, 0.45);
+  box-shadow: 0 0 0 5px rgba(251, 247, 238, 1), 0 0 0 6px rgba(185, 145, 44, 0.28);
+}
+
+/* قوس المحراب */
+.arch {
+  border-radius: 999px 999px 24px 24px;
+}
+
+input[type='range'] {
+  accent-color: #b9912c;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 59, 46, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 145, 44, 0.45);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: riseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.soft-pulse {
+  animation: softPulse 5s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spinSlow 40s linear infinite;
+}
+
+/* زر ذهبي فاخر */
+.btn-gold {
+  background: linear-gradient(135deg, #f0d894 0%, #c9a227 52%, #a9820f 100%);
+  color: #08301f;
+  box-shadow: 0 14px 30px -16px rgba(169, 130, 15, 0.75);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.btn-gold:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-ink {
+  background: linear-gradient(135deg, #125d46 0%, #0b3d2d 100%);
+  color: #fdfaf2;
+  box-shadow: 0 14px 30px -18px rgba(11, 61, 45, 0.8);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.btn-ink:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(185, 145, 44, 0.45);
+  color: #7a5c0f;
+  background: rgba(255, 255, 255, 0.6);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.btn-ghost:hover {
+  background: #fff;
+  border-color: rgba(185, 145, 44, 0.85);
+}
